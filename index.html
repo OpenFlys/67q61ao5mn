@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>给姐姐的三十八天</title>
+<meta name="description" content="从“哥哥～没想到诶～”到“方方”，每一天我都记得。">
+<style>
+:root{
+  --night:#17122b; --night2:#2a1f45; --pink:#f6a9c2; --pink2:#ffd3e1; --rose:#e2779b;
+  --cream:#fff8f1; --ink:#3b2f3f; --muted:#8a7a8c; --gold:#e9c98f;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--night);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden;height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:0 20px 80px}
+.sky{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(120% 60% at 50% -10%,#3b2a5e 0%,transparent 60%),
+  radial-gradient(80% 50% at 100% 100%,#3a1f3d 0%,transparent 60%),
+  linear-gradient(180deg,var(--night) 0%,#1d1534 60%,#24183a 100%)}
+
+/* knitted scarf progress */
+#scarf{position:fixed;left:0;top:0;height:6px;width:0;z-index:20;
+  background:repeating-linear-gradient(90deg,var(--pink) 0 6px,var(--pink2) 6px 8px);
+  box-shadow:0 1px 6px rgba(246,169,194,.6);border-radius:0 3px 3px 0;transition:width .15s linear}
+
+/* cover / envelope */
+#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(90% 60% at 50% 40%,#2f2350,var(--night));transition:opacity 1s ease, visibility 1s}
+#cover.gone{opacity:0;visibility:hidden}
+.cover-hint{font-family:var(--serif);color:var(--pink2);letter-spacing:.3em;font-size:14px;margin-top:38px;opacity:.85;animation:breathe 2.4s ease-in-out infinite}
+.cover-to{font-family:var(--serif);font-size:15px;color:#d9c9e8;letter-spacing:.4em;margin-bottom:26px}
+@keyframes breathe{50%{opacity:.35}}
+.envelope{position:relative;width:260px;height:170px;perspective:800px;cursor:pointer}
+.env-back{position:absolute;inset:0;z-index:0;background:#f3dfe4;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.env-letter{position:absolute;z-index:2;left:14px;right:14px;top:12px;height:150px;background:var(--cream);border-radius:4px;
+  transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);color:var(--ink);font-size:18px;letter-spacing:.2em}
+.env-front{position:absolute;z-index:3;inset:0;border-radius:6px;pointer-events:none;background:#f8e9ee;
+  background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(194,73,111,.18) 50%,transparent calc(50% + 1px)),
+  linear-gradient(to top left,transparent calc(50% - 1px),rgba(194,73,111,.18) 50%,transparent calc(50% + 1px));
+  box-shadow:inset 0 0 0 1px rgba(194,73,111,.08)}
+.env-bottom{display:none}
+.env-flap{position:absolute;left:0;top:0;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;
+  border-top:100px solid #eccfd8;transform-origin:top;transition:transform .7s ease;z-index:5}
+.seal{position:absolute;left:50%;top:78px;width:46px;height:46px;margin-left:-23px;border-radius:50%;z-index:6;
+  background:radial-gradient(circle at 35% 35%,#f08aa9,#c2496f);box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 -3px 6px rgba(0,0,0,.2);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:#fff3f6;font-size:17px;transition:opacity .4s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open .env-letter{transform:translateY(-110px)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:40px}
+.hero small{font-family:var(--serif);letter-spacing:.5em;color:var(--pink2);font-size:13px;opacity:.9}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:.12em;margin:18px 0 10px;
+  background:linear-gradient(180deg,#fff,#ffd6e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .range{color:#cbbbd8;font-size:13px;letter-spacing:.2em}
+.timer{margin-top:44px;font-family:var(--serif)}
+.timer .lbl{font-size:13px;color:#cbbbd8;letter-spacing:.25em;margin-bottom:14px}
+.timer .nums{display:flex;gap:14px;justify-content:center}
+.timer .u{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.timer .u b{font-size:30px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
+.timer .u i{font-style:normal;font-size:11px;color:var(--pink);margin-top:4px;letter-spacing:.2em}
+.scroll-cue{margin-top:60px;font-size:12px;color:#a796b8;letter-spacing:.3em;animation:breathe 2.4s infinite}
+.scroll-cue:after{content:"";display:block;width:1px;height:36px;margin:12px auto 0;background:linear-gradient(var(--pink),transparent)}
+
+/* sections */
+section{margin:90px 0}
+.sec-title{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.15em;text-align:center;color:#fff}
+.sec-sub{text-align:center;color:#b9a8c8;font-size:13px;margin-top:10px;line-height:1.8;letter-spacing:.05em}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,211,225,.14);border-radius:16px;padding:18px 14px;text-align:center;backdrop-filter:blur(4px)}
+.stat.wide{grid-column:span 2}
+.stat b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12px;color:#cdbfdb;margin-top:6px;line-height:1.6}
+.stat em{font-style:normal;color:var(--pink)}
+.split{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:14px 4px 6px}
+.split .a{background:var(--pink)} .split .b{background:#b7a6f0}
+.split-l{display:flex;justify-content:space-between;font-size:11px;color:#cdbfdb;padding:0 4px}
+
+/* clock */
+.clock-wrap{display:flex;justify-content:center;margin-top:26px}
+.clock-wrap svg{width:300px;height:300px;overflow:visible}
+.clock-note{text-align:center;font-family:var(--serif);color:var(--pink2);font-size:15px;margin-top:6px;letter-spacing:.08em}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:30px;padding:0 2px}
+.bars button{flex:1;border:none;background:linear-gradient(180deg,var(--pink),#b76a9a);border-radius:3px 3px 1px 1px;min-height:3px;opacity:.85;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bars.in button{transform:scaleY(1)}
+.bars button.scar{background:linear-gradient(180deg,#9d93ad,#6c6380)}
+.bars-axis{display:flex;justify-content:space-between;font-size:11px;color:#a796b8;margin-top:8px}
+.bars-tip{text-align:center;font-size:12px;color:#cdbfdb;margin-top:14px;min-height:18px}
+
+/* quotes */
+.quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:6px 20px 16px;scrollbar-width:none}
+.quotes::-webkit-scrollbar{display:none}
+.quote{flex:0 0 78%;scroll-snap-align:center;background:var(--cream);color:var(--ink);border-radius:18px;padding:26px 22px 20px;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.quote:before{content:"“";position:absolute;left:14px;top:-6px;font-family:var(--serif);font-size:64px;color:var(--pink)}
+.quote p{font-family:var(--serif);font-size:18px;line-height:1.7;margin-top:10px}
+.quote small{display:block;margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.1em}
+
+/* firsts */
+.firsts{margin-top:28px;position:relative;padding-left:22px}
+.firsts:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--pink),rgba(246,169,194,.1))}
+.first{position:relative;margin-bottom:18px}
+.first:before{content:"";position:absolute;left:-20px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.first b{font-family:var(--serif);font-weight:500;color:var(--pink2);font-size:13px;letter-spacing:.1em}
+.first p{font-size:15px;color:#efe4f3;margin-top:3px;line-height:1.6}
+
+/* timeline */
+.month{font-family:var(--serif);text-align:center;margin:70px 0 26px;color:var(--pink2);letter-spacing:.4em;font-size:15px}
+.month:before,.month:after{content:"";display:inline-block;width:34px;height:1px;background:var(--pink);vertical-align:middle;margin:0 12px;opacity:.6}
+.card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px 22px 18px;margin:0 0 18px;position:relative;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);background-image:
+  radial-gradient(rgba(226,119,155,.06) 1px,transparent 1px);background-size:14px 14px;scroll-margin-top:30px}
+.card .top{display:flex;align-items:baseline;justify-content:space-between}
+.card .date{font-family:var(--serif);font-size:26px;color:var(--rose);letter-spacing:.04em}
+.card .date sup{font-size:11px;color:var(--muted);margin-left:6px;vertical-align:4px;letter-spacing:.15em}
+.card .cnt{font-size:11px;color:var(--muted);letter-spacing:.05em}
+.card h3{font-family:var(--serif);font-weight:500;font-size:18px;margin:8px 0 10px;letter-spacing:.12em}
+.card p{font-size:15px;line-height:1.9;color:#4a3d4e}
+.card .daynum{position:absolute;right:16px;bottom:10px;font-family:var(--serif);font-size:44px;color:rgba(226,119,155,.10);pointer-events:none}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{30%{box-shadow:0 0 0 3px var(--pink),0 10px 30px rgba(0,0,0,.25)}}
+.card.scar{background-color:#efe9ee}
+.card.scar:after{content:"";position:absolute;left:22px;right:22px;top:58px;height:8px;
+  background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(226,119,155,.55) 8px 14px);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);
+  clip-path:polygon(0 35%,100% 35%,100% 65%,0 65%)}
+.card.scar h3{margin-top:20px}
+.card.eve{box-shadow:0 0 0 1px var(--gold),0 0 40px rgba(233,201,143,.35),0 10px 30px rgba(0,0,0,.25)}
+.card.next{background:transparent;border:1.5px dashed rgba(255,211,225,.45);color:var(--pink2);box-shadow:none;text-align:center;padding:34px 20px}
+.card.next .date{color:var(--pink2)}
+.card.next p{color:#e8dbef}
+
+/* ending */
+.ending{text-align:center;margin-top:100px}
+.ending .letter{font-family:var(--serif);font-size:17px;line-height:2.2;color:#f6ecf7;letter-spacing:.06em}
+.ending .sign{margin-top:24px;color:var(--pink2);font-family:var(--serif);letter-spacing:.3em}
+.heart-btn{margin:46px auto 0;width:78px;height:78px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#ffb9cf,#d9577f);
+  box-shadow:0 0 0 8px rgba(246,169,194,.12),0 10px 30px rgba(217,87,127,.5);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.heart-btn:active{transform:scale(.94)}
+.heart-hint{font-size:12px;color:#a796b8;margin-top:14px;letter-spacing:.2em}
+.fly{position:fixed;z-index:30;pointer-events:none;font-size:22px;animation:fly 2.6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-70vh) rotate(var(--r)) scale(1.3);opacity:0}}
+
+#music{position:fixed;right:16px;top:16px;z-index:40;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,211,225,.35);
+  background:rgba(23,18,43,.6);color:var(--pink2);font-size:16px;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;font-size:11px;color:#7f7194;margin-top:70px;letter-spacing:.15em}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+<div class="sky"></div>
+<canvas id="snow"></canvas>
+<div id="scarf"></div>
+<button id="music" aria-label="音乐">♪</button>
+
+<div id="cover">
+  <div class="cover-to">致 · 姐姐</div>
+  <div class="envelope" id="env">
+    <div class="env-back"></div>
+    <div class="env-letter">三十八天</div>
+    <div class="env-front"></div>
+    <div class="env-bottom"></div>
+    <div class="env-flap"></div>
+    <div class="seal">方</div>
+  </div>
+  <div class="cover-hint">轻触信封</div>
+</div>
+
+<main>
+  <div class="hero">
+    <small>平安夜 · 2026</small>
+    <h1>我们的三十八天</h1>
+    <div class="range">2026.11.17 — 2026.12.24</div>
+    <div class="timer">
+      <div class="lbl">从你通过我的好友申请起，已经过了</div>
+      <div class="nums">
+        <div class="u"><b id="t-d">0</b><i>天</i></div>
+        <div class="u"><b id="t-h">0</b><i>时</i></div>
+        <div class="u"><b id="t-m">0</b><i>分</i></div>
+        <div class="u"><b id="t-s">0</b><i>秒</i></div>
+      </div>
+    </div>
+    <div class="scroll-cue">往下看</div>
+  </div>
+
+  <section class="reveal">
+    <div class="sec-title">数字里的我们</div>
+    <div class="sec-sub">我把三十八天的聊天，一条一条数了一遍</div>
+    <div class="stats">
+      <div class="stat wide"><b data-count="12695">0</b><span>条消息</span>
+        <div class="split"><div class="a" style="flex:6068"></div><div class="b" style="flex:6627"></div></div>
+        <div class="split-l"><span>你 6068</span><span>我 6627</span></div>
+      </div>
+      <div class="stat"><b data-count="1389">0</b><span>次我叫你<em>“姐姐”</em></span></div>
+      <div class="stat"><b data-count="267">0</b><span>次你叫我<em>“宝宝”</em></span></div>
+      <div class="stat"><b data-count="108">0</b><span>次<em>“晚安”</em><br>大多在天亮以后</span></div>
+      <div class="stat"><b data-count="77">0</b><span>次<em>“爱你”</em></span></div>
+      <div class="stat"><b data-count="291">0</b><span>次<em>“喜欢”</em></span></div>
+      <div class="stat"><b data-count="759">0</b><span>张照片、表情和语音</span></div>
+      <div class="stat wide"><b>11.19</b><span>聊得最多的一天，<em>1309</em> 条<br>那天我们从凌晨聊到早上九点半</span></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-title">我们的时区</div>
+    <div class="sec-sub">别人的深夜，是我们的白天</div>
+    <div class="clock-wrap"><svg id="clock" viewBox="-160 -160 320 320"></svg></div>
+    <div class="clock-note">聊得最多的时刻：凌晨四点</div>
+    <div class="sec-sub">你在直播间亮着灯，我在屏幕这边，陪你到天亮。</div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-title">每一天说了多少话</div>
+    <div class="sec-sub">点一根柱子，去看那一天</div>
+    <div class="bars" id="bars"></div>
+    <div class="bars-axis"><span>11.17</span><span>12.05</span><span>12.23</span></div>
+    <div class="bars-tip" id="bars-tip">&nbsp;</div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-title">你说过的话</div>
+    <div class="sec-sub">左右滑一滑，我都存着</div>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-title">那些第一次</div>
+    <div class="firsts" id="firsts"></div>
+  </section>
+
+  <section>
+    <div class="sec-title reveal">三十八天</div>
+    <div class="sec-sub reveal">每一天，我都记得</div>
+    <div id="timeline"></div>
+  </section>
+
+  <div class="ending reveal">
+    <div class="letter" id="letter"></div>
+    <div class="sign">—— 方方</div>
+    <button class="heart-btn" id="heart" aria-label="爱心">♥</button>
+    <div class="heart-hint">按一下</div>
+  </div>
+  <footer>2026 · 平安夜 · 只给你一个人看</footer>
+</main>
+
+<script>
+const DATA = {"days": [{"d": "11.17", "title": "初遇", "lines": ["凌晨三点十六分，你通过了我的好友申请。", "“哥哥～没想到诶～你真好。”后来的一切，都从这一句开始。"], "month": "十一月 · 初见"}, {"d": "11.18", "title": "姐姐", "lines": ["你被运营批评，我说了几句心里话，你说“第一次有人安慰我”。", "那天我第一次叫你姐姐。你说：各论各的，我叫你哥哥，你叫我姐姐。"], "month": "十一月 · 初见"}, {"d": "11.19", "title": "聊到天亮", "lines": ["从凌晨聊到早上九点半。我说我一直很孤独，你说：“这不我来了嘛。”"], "month": "十一月 · 初见"}, {"d": "11.20", "title": "粉色围巾", "lines": ["我成了你的第一个提督，你开始给我织一条粉色的围巾。", "那天你第一次讲起做护士时的夜班和 120，我听得很认真。"], "month": "十一月 · 初见"}, {"d": "11.21", "title": "以后我给你过", "lines": ["我打球崴了脚，你一醒来就叮嘱我冷敷。", "我说生日总在除夕前后，没人记得，你说：“以后我给你过呀。”"], "month": "十一月 · 初见"}, {"d": "11.22", "title": "退回的一千块", "lines": ["那一千块你原封不动退了回来，说我让你觉得“自己是值得被好好对待的”。", "那天我第一次说了喜欢你。"], "month": "十一月 · 初见"}, {"d": "11.23", "title": "梦里", "lines": ["那晚没等到你打完游戏我就睡着了，梦里还是你。"], "month": "十一月 · 初见"}, {"d": "11.24", "title": "先慢慢了解", "lines": ["我说“做我女朋友吧”，你说先慢慢了解，又说“我不推开你，我也舍不得”。", "我把你置顶了，你说，这是第一次有人把你置顶。"], "month": "十一月 · 初见"}, {"d": "11.25", "title": "最重的往事", "lines": ["凌晨，你把最难的那段往事讲给了我。", "我想做那个你可以放心说出难过的人。"], "month": "十一月 · 初见"}, {"d": "11.26", "title": "药和眼罩", "lines": ["你记得我崴了脚、眼睛累，悄悄寄来云南白药和蒸汽眼罩。", "那天我第一次叫你“亲爱的”。"], "month": "十一月 · 初见"}, {"d": "11.27", "title": "陪你到四点半", "lines": ["你直播断网，又被复盘，我一直陪你到四点半。", "我说“我爱你姐姐”，你说“我也是哦”。"], "month": "十一月 · 初见"}, {"d": "11.28", "title": "一封长信", "lines": ["你为别人的委屈熬到天亮，我睡不着，给你写了一封很长的信。", "你看完说：你真的好体贴。"], "month": "十一月 · 初见"}, {"d": "11.29", "title": "想吃的菜", "lines": ["从重庆杂酱面聊到西湖醋鱼，你饿着肚子说晚安。", "你想吃的每一道菜，我都记下了。"], "month": "十一月 · 初见"}, {"d": "11.30", "title": "榛子蛋糕", "lines": ["妈妈生日，你悄悄送来榛子蛋糕和一束花，偏偏是我最喜欢的榛子。", "妈妈问：送礼物的女孩怎么没一起回来？"], "month": "十一月 · 初见"}, {"d": "12.01", "title": "颈椎", "lines": ["你陪外婆看完牙，自己确诊了颈椎病。累到想随地躺下，还怕冷落我。"], "month": "十二月 · 靠近"}, {"d": "12.02", "title": "互相心疼", "lines": ["我感冒了还想陪你下班，你说先照顾好自己。原来我们都在偷偷心疼对方。"], "month": "十二月 · 靠近"}, {"d": "12.03", "title": "方方", "lines": ["断网的深夜，你去天台吹了吹风，回来第一次叫我“方方”。", "“谢谢方方今天陪我。”"], "month": "十二月 · 靠近"}, {"d": "12.04", "title": "太快了", "lines": ["我说想去重庆看你，你说太快了，你会害怕。", "我说不急，我慢慢走到你愿意让我靠近的地方。"], "month": "十二月 · 靠近"}, {"d": "12.05", "title": "越来越喜欢", "lines": ["你第一次对我说早安。", "你讲了一个让你害怕的梦，然后说：“当然喜欢你呀，越来越喜欢你了。”"], "month": "十二月 · 靠近"}, {"d": "12.06", "title": "宝宝", "lines": ["你第一次叫我“宝宝”，我说：记住今天啦。", "我这边下了雪，拍给你看。"], "month": "十二月 · 靠近"}, {"d": "12.07", "title": "皮蛋瘦肉粥", "lines": ["你被举报，心里委屈，却还是给感冒的我点了一碗热粥。"], "month": "十二月 · 靠近"}, {"d": "12.08", "title": "第一通电话", "lines": ["清晨我有点难过，你没去睡，给我点了一份凉皮，然后我们打了很久的电话。"], "month": "十二月 · 靠近"}, {"d": "12.09", "title": "主角要休息", "lines": ["你说世界的主角要休息了。我只希望这位主角，先好好吃完一顿饭。"], "month": "十二月 · 靠近"}, {"d": "12.10", "title": "做自己就好", "lines": ["那通电话我有点笨拙，你只说了一句“做自己就好啦”，我就安心了。"], "month": "十二月 · 靠近"}, {"d": "12.11", "title": "你的眼泪", "lines": ["你哭着说起从前那个转身离开的人，说你最怕新鲜感过去以后的冷漠。", "我说，我会做那个不让你有落差的人。"], "month": "十二月 · 靠近"}, {"d": "12.12", "title": "脑婆", "lines": ["你把攒下的钱留给了家人和朋友，说不想和我有隔阂。那天我第一次叫你“脑婆”。"], "month": "十二月 · 靠近"}, {"d": "12.13", "title": "互相心疼", "lines": ["你去扎了针，我又崴了脚，用的是你上次寄来的药。你说，喜欢被我打扰。"], "month": "十二月 · 靠近"}, {"d": "12.14", "title": "先问对方", "lines": ["你醒来先问我的脚好没好，我只想问你的脖子还疼不疼。"], "month": "十二月 · 靠近"}, {"d": "12.15", "title": "你值得", "lines": ["那个清晨你说自己配得感太低，我说我是真的爱上你了。", "你值得我所有的认真。"], "month": "十二月 · 靠近"}, {"d": "12.16", "title": "二十六楼", "lines": ["我的耳机掉下了二十六楼，你担心的是我有没有被吓到。"], "month": "十二月 · 靠近"}, {"d": "12.17", "title": "好消息", "lines": ["你面试完在等通知，我的工作有了突破，公会赛你也赢了。", "我们都把好消息第一个告诉对方。"], "month": "十二月 · 靠近"}, {"d": "12.18", "title": "满月", "lines": ["认识一个月。你还是吃着泡面，我在心里唱：“我会陪你到下个世纪。”"], "month": "十二月 · 靠近"}, {"d": "12.19", "title": "手写信", "lines": ["你熬了一夜给我写信，还说字不好看。那是我收到过最好看的字。"], "month": "十二月 · 靠近"}, {"d": "12.20", "title": "五点二十", "lines": ["凌晨五点二十分，你刚收拾好，我刚说完“我爱你”。"], "month": "十二月 · 靠近"}, {"d": "12.21", "title": "多穿一点", "lines": ["你自己感冒了，还提醒我出门多穿一点。"], "month": "十二月 · 靠近"}, {"d": "12.22", "title": "冬至", "lines": ["你把给我的礼物拍了一遍又一遍，总觉得拍得不够好。", "我只觉得，你太用心了。"], "month": "十二月 · 靠近"}, {"d": "12.23", "title": "一道疤", "lines": ["这一天，我让你伤心了。你说，这会是一道疤。", "我记下它，不是为了辩解，是为了以后再也不让你疼。"], "month": "十二月 · 靠近"}, {"d": "12.24", "title": "平安夜", "lines": ["零点，你在直播，我在等你。", "这三十八天，你一直把我放在心上。剩下的日子，换我证明给你看。"], "month": "十二月 · 靠近"}], "counts": {"11/17": 81, "11/18": 300, "11/19": 1309, "11/20": 1145, "11/21": 597, "11/22": 690, "11/23": 446, "11/24": 664, "11/25": 471, "11/26": 464, "11/27": 240, "11/28": 256, "11/29": 179, "11/30": 364, "12/1": 324, "12/2": 196, "12/3": 137, "12/4": 302, "12/5": 183, "12/6": 318, "12/7": 283, "12/8": 263, "12/9": 356, "12/10": 241, "12/11": 338, "12/12": 218, "12/13": 342, "12/14": 66, "12/15": 285, "12/16": 274, "12/17": 124, "12/18": 248, "12/19": 328, "12/20": 66, "12/21": 99, "12/22": 137, "12/23": 360, "12/24": 1}, "hours": [187, 138, 347, 1118, 2232, 1545, 1517, 1067, 588, 447, 316, 182, 79, 57, 18, 51, 146, 97, 192, 393, 605, 747, 362, 250], "quotes": [["第一次有人安慰我，还这么体谅我。", "11.18 · 你"], ["这不我来了嘛。", "11.19 · 你"], ["以后我给你过呀。", "11.21 · 你说要给我过生日"], ["你让我感觉到我是值得被好好对待的。", "11.22 · 你"], ["我不推开你，我也舍不得。", "11.24 · 你"], ["谢谢方方今天陪我。", "12.03 · 你第一次叫我方方"], ["当然喜欢你呀，越来越喜欢你了。", "12.05 · 你"], ["做自己就好啦。", "12.10 · 你"], ["有你陪我很开心。", "12.18 · 你"], ["你最重要。", "12.18 · 你"]], "firsts": [["11.17 · 03:16", "你通过了我的好友申请，第一句是“贴贴”"], ["11.18", "我第一次叫你“姐姐”，你说各论各的"], ["11.20", "我成了你的第一个提督，你开始织一条粉色围巾"], ["11.22", "我第一次说喜欢你"], ["11.24", "我把你置顶了，你说第一次有人把你置顶"], ["11.26", "我第一次叫你“亲爱的”"], ["11.30", "你给我妈妈送了榛子蛋糕和花"], ["12.03", "你第一次叫我“方方”"], ["12.05", "你第一次对我说早安"], ["12.06", "你第一次叫我“宝宝”"], ["12.18", "我们认识满一个月"], ["12.19", "你给我写了一封手写信"]], "letter": ["姐姐：", "", "这三十八天，你给我织围巾，", "给我妈妈送蛋糕，熬夜给我写信。", "你把最怕的事讲给我听，", "我却让你疼了。", "", "你说那会是一道疤。", "那就让我用以后的每一天，", "一针一针，把它缝好。", "", "从“哥哥～没想到诶～”到“方方”，", "每一天，我都记得。"]};
+
+/* ---------- timer ---------- */
+const START = new Date('2026-11-17T03:16:00+08:00').getTime();
+function tick(){
+  let s = Math.max(0, Math.floor((Date.now()-START)/1000));
+  const d = Math.floor(s/86400); s%=86400;
+  document.getElementById('t-d').textContent = d;
+  document.getElementById('t-h').textContent = Math.floor(s/3600);
+  document.getElementById('t-m').textContent = Math.floor(s%3600/60);
+  document.getElementById('t-s').textContent = s%60;
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- timeline ---------- */
+const WEEK = ['日','一','二','三','四','五','六'];
+const tl = document.getElementById('timeline');
+let lastMonth = '', n = 0;
+DATA.days.forEach(day => {
+  if (day.month !== lastMonth){
+    lastMonth = day.month;
+    const m = document.createElement('div'); m.className='month reveal'; m.textContent = day.month; tl.appendChild(m);
+  }
+  n++;
+  const [mm, dd] = day.d.split('.').map(Number);
+  const wd = WEEK[new Date(2026, mm-1, dd).getDay()];
+  const c = document.createElement('div');
+  c.className = 'card reveal' + (day.d==='12.23'?' scar':'') + (day.d==='12.24'?' eve':'');
+  c.id = 'd' + day.d.replace('.','');
+  const cnt = day.d==='12.24' ? 0 : DATA.counts[mm+'/'+dd];
+  c.innerHTML = `<div class="top"><div class="date">${day.d}<sup>周${wd}</sup></div>${cnt?`<div class="cnt">${cnt} 条消息</div>`:''}</div>
+    <h3>${day.title}</h3>${day.lines.map(l=>`<p>${l}</p>`).join('')}<div class="daynum">${String(n).padStart(2,'0')}</div>`;
+  tl.appendChild(c);
+});
+const nx = document.createElement('div'); nx.className='card next reveal';
+nx.innerHTML = '<div class="date">12.25</div><h3>第三十九天</h3><p>这一页先空着。<br>等你愿意的时候，我们一起写。</p>';
+tl.appendChild(nx);
+
+/* ---------- letter ---------- */
+document.getElementById('letter').innerHTML = DATA.letter.map(l=>l||'&nbsp;').join('<br>');
+
+/* ---------- quotes & firsts ---------- */
+document.getElementById('quotes').innerHTML = DATA.quotes.map(q=>`<div class="quote"><p>${q[0]}</p><small>${q[1]}</small></div>`).join('');
+document.getElementById('firsts').innerHTML = DATA.firsts.map(f=>`<div class="first reveal"><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
+
+/* ---------- bars ---------- */
+const bars = document.getElementById('bars'), tip = document.getElementById('bars-tip');
+const keys = Object.keys(DATA.counts).filter(k=>k!=='12/24');
+const max = Math.max(...keys.map(k=>DATA.counts[k]));
+keys.forEach((k,i) => {
+  const b = document.createElement('button');
+  b.style.height = Math.max(2, DATA.counts[k]/max*100) + '%';
+  b.style.transitionDelay = (i*25)+'ms';
+  if (k==='12/23') b.className='scar';
+  b.setAttribute('aria-label', k);
+  b.onclick = () => {
+    const [m,d0] = k.split('/'), d = d0.padStart(2,'0');
+    const day = DATA.days.find(x=>x.d===m+'.'+d);
+    tip.textContent = `${m}.${d}　${day?day.title:''}　${DATA.counts[k]} 条`;
+    const el = document.getElementById('d'+m+d);
+    if (el){ setTimeout(()=>{ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }, 500); }
+  };
+  bars.appendChild(b);
+});
+
+/* ---------- 24h clock ---------- */
+(function(){
+  const svg = document.getElementById('clock'), H = DATA.hours, mx = Math.max(...H), NS='http://www.w3.org/2000/svg';
+  const g = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  g('circle',{r:58,fill:'none',stroke:'rgba(255,211,225,.18)'});
+  g('circle',{r:138,fill:'none',stroke:'rgba(255,211,225,.06)'});
+  H.forEach((v,h) => {
+    const a = (h/24)*Math.PI*2 - Math.PI/2, len = 6 + v/mx*72, w = 9;
+    const r0 = 62, r1 = r0+len;
+    const p = g('line',{x1:Math.cos(a)*r0,y1:Math.sin(a)*r0,x2:Math.cos(a)*r0,y2:Math.sin(a)*r0,
+      stroke: h===4?'#ffd3e1':(h>=0&&h<=9?'#f6a9c2':'#9f8fc4'),'stroke-width':w,'stroke-linecap':'round',opacity:h===4?1:.8});
+    p.dataset.x = Math.cos(a)*r1; p.dataset.y = Math.sin(a)*r1;
+    if (h%6===0){ const t = g('text',{x:Math.cos(a)*152,y:Math.sin(a)*152+4,'text-anchor':'middle',fill:'#b9a8c8','font-size':11}); t.textContent = h+':00'; }
+  });
+  const c1 = g('text',{x:0,y:-4,'text-anchor':'middle',fill:'#fff','font-size':22,'font-family':'Songti SC,serif'}); c1.textContent='4:00';
+  const c2 = g('text',{x:0,y:18,'text-anchor':'middle',fill:'#f6a9c2','font-size':11}); c2.textContent='我们的正午';
+  svg.grow = () => svg.querySelectorAll('line').forEach((l,i) => setTimeout(()=>{ l.style.transition='all .7s cubic-bezier(.2,.8,.2,1)'; l.setAttribute('x2',l.dataset.x); l.setAttribute('y2',l.dataset.y); }, i*40));
+})();
+
+/* ---------- reveal & count-up ---------- */
+function countUp(el){
+  const to = +el.dataset.count, t0 = performance.now(), dur = 1600;
+  (function f(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = Math.round(to*e).toLocaleString('en-US'); if (p<1) requestAnimationFrame(f); })(t0);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+  if (e.target.querySelector('#clock')) document.getElementById('clock').grow();
+  if (e.target.querySelector('#bars')) document.getElementById('bars').classList.add('in');
+}), {threshold:.18});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- scarf progress ---------- */
+const scarf = document.getElementById('scarf');
+addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  scarf.style.width = (h>0 ? scrollY/h*100 : 0) + '%';
+}, {passive:true});
+
+/* ---------- snow ---------- */
+(function(){
+  const cv = document.getElementById('snow'), ctx = cv.getContext('2d'); let W, H, flakes = [];
+  const dpr = Math.min(2, devicePixelRatio||1);
+  function size(){ W = cv.width = innerWidth*dpr; H = cv.height = innerHeight*dpr; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
+  size(); addEventListener('resize', size);
+  for (let i=0;i<70;i++) flakes.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.4+.15,w:Math.random()*Math.PI*2,pink:Math.random()<.25});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    for (const f of flakes){
+      f.y += f.s/innerHeight*1.6; f.w += .01; f.x += Math.sin(f.w)*.0006;
+      if (f.y>1.02){ f.y=-.02; f.x=Math.random(); }
+      ctx.beginPath(); ctx.arc(f.x*W, f.y*H, f.r*dpr, 0, Math.PI*2);
+      ctx.fillStyle = f.pink ? 'rgba(255,200,220,.75)' : 'rgba(255,255,255,.7)'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---------- music box (synthesized) ---------- */
+let actx = null, playing = false, timer = null, step = 0;
+const MEL = [76,79,84,83,79,76,74,76, 79,81,79,76,74,72,74,76, 72,76,79,84,86,84,79,76, 77,76,74,72,74,76,72,null];
+const BASS = [48,55,53,55, 48,55,53,43];
+function note(m, t, vol, dur){
+  const o = actx.createOscillator(), o2 = actx.createOscillator(), gn = actx.createGain();
+  const f = 440*Math.pow(2,(m-69)/12);
+  o.type='sine'; o.frequency.value=f; o2.type='triangle'; o2.frequency.value=f*2;
+  const g2 = actx.createGain(); g2.gain.value=.08;
+  o.connect(gn); o2.connect(g2); g2.connect(gn); gn.connect(actx.destination);
+  gn.gain.setValueAtTime(0,t); gn.gain.linearRampToValueAtTime(vol,t+.01); gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.start(t); o2.start(t); o.stop(t+dur); o2.stop(t+dur);
+}
+function loop(){
+  const t = actx.currentTime + .05, m = MEL[step % MEL.length];
+  if (m) note(m, t, .09, 1.8);
+  if (step % 4 === 0) note(BASS[(step/4) % BASS.length], t, .05, 2.6);
+  step++;
+}
+function startMusic(){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    actx.resume && actx.resume();
+    if (!playing){ playing = true; timer = setInterval(loop, 420); }
+    musicBtn.classList.add('on');
+  }catch(e){}
+}
+function stopMusic(){ playing=false; clearInterval(timer); musicBtn.classList.remove('on'); }
+const musicBtn = document.getElementById('music');
+musicBtn.onclick = () => playing ? stopMusic() : startMusic();
+
+/* ---------- open envelope ---------- */
+document.getElementById('cover').addEventListener('click', () => {
+  const env = document.getElementById('env');
+  if (env.classList.contains('open')) return;
+  env.classList.add('open'); startMusic();
+  musicBtn.style.display='flex';
+  setTimeout(()=>{ document.getElementById('cover').classList.add('gone'); document.body.classList.remove('locked'); }, 1900);
+});
+
+/* ---------- hearts ---------- */
+document.getElementById('heart').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  for (let i=0;i<18;i++){
+    const s = document.createElement('span'); s.className='fly'; s.textContent = ['♥','❤','✿','♡'][i%4];
+    s.style.left = (r.left + r.width/2 - 10) + 'px'; s.style.top = (r.top) + 'px';
+    s.style.color = ['#f6a9c2','#ffd3e1','#e2779b','#fff'][i%4];
+    s.style.setProperty('--dx', (Math.random()*240-120)+'px'); s.style.setProperty('--r', (Math.random()*90-45)+'deg');
+    s.style.animationDelay = (i*40)+'ms';
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 3200);
+  }
+  if (navigator.vibrate) navigator.vibrate(30);
+};
+</script>
+</body>
+</html>
